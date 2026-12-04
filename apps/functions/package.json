@@ -1,0 +1,20 @@
+{
+  "name": "@url-shortener/functions",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node24 --outfile=dist/index.js --external:@azure/functions-core --external:pg-native",
+    "prestart": "pnpm build",
+    "start": "func start"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.17.0",
+    "@url-shortener/shared": "workspace:*",
+    "drizzle-orm": "^0.45.4"
+  },
+  "devDependencies": {
+    "azure-functions-core-tools": "^4.0.0",
+    "esbuild": "^0.28.2"
+  }
+}
