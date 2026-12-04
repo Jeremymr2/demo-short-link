@@ -5,7 +5,7 @@ A small system to practice GitHub Actions and Azure (ACR, Container Apps, Functi
 ```text
 client -> api -> PostgreSQL
            |
-           +-> Service Bus queue "clicks" -> worker -> PostgreSQL
+           +-> Storage Queue "clicks" -> worker -> PostgreSQL
 
 functions (timer, 03:00 UTC) -> PostgreSQL
 ```
@@ -20,7 +20,7 @@ functions (timer, 03:00 UTC) -> PostgreSQL
 ## Requirements
 
 - Node.js 24
-- Docker (on Apple Silicon, SQL Server runs under x86 emulation)
+- Docker
 - pnpm, through Corepack: `corepack enable`
 
 ## Tests
@@ -33,19 +33,13 @@ pnpm typecheck
 
 ## Run locally
 
-1. Copy the environment file, read the license terms linked in it, and set `ACCEPT_EULA=Y`.
-
-   ```bash
-   cp .env.example .env
-   ```
-
-2. Start everything:
+1. Start everything:
 
    ```bash
    docker compose up --build -d
    ```
 
-3. Create a link and follow it. The emulator takes a while to start the first time.
+2. Create a link and follow it.
 
    ```bash
    curl -s -X POST http://localhost:3000/links \
@@ -55,11 +49,13 @@ pnpm typecheck
    curl -i http://localhost:3000/<code>
    ```
 
-4. Check the stored click:
+3. Check the stored click:
 
    ```bash
    docker compose exec postgres psql -U app -d shortener -c 'select * from clicks'
    ```
+
+Azurite emulates the storage queue. A message that fails five deliveries, or is not a valid click, is moved to `clicks-poison`.
 
 ## Run the function
 

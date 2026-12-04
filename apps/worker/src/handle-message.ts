@@ -20,7 +20,7 @@ export async function handleMessage(db: Database, body: unknown, settler: Settle
       .values({ eventId, code, clickedAt: new Date(clickedAt) })
       .onConflictDoNothing();
   } catch (error) {
-    // Redelivered until the queue's MaxDeliveryCount moves it to the dead-letter queue.
+    // Redelivered until the delivery limit moves it to the poison queue.
     await settler.abandon();
     throw error;
   }
