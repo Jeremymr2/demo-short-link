@@ -17,7 +17,7 @@ Items marked (assumption) were not requested explicitly.
 ## Tasks
 
 - [x] T1 Workspace, event contract, database schema and migrations (S1) — inline; typecheck clean, no test seam (schema/config)
-- [ ] T2 API (S2, S3) — inline
+- [x] T2 API (S2, S3) — inline; RED 11 failed, GREEN 12 passed
 - [ ] T3 Worker (S4) — inline
 - [ ] T4 Nightly function (S5) — inline
 - [ ] T5 Compose, Dockerfiles, README (S6) — inline
