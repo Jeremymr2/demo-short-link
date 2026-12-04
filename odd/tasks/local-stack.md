@@ -20,7 +20,7 @@ Items marked (assumption) were not requested explicitly.
 - [x] T2 API (S2, S3) — inline; RED 11 failed, GREEN 12 passed
 - [x] T3 Worker (S4) — inline; RED 4 failed, GREEN 4 passed
 - [x] T4 Nightly function (S5) — inline; RED 3 failed, GREEN 3 passed
-- [ ] T5 Compose, Dockerfiles, README (S6) — inline
+- [x] T5 Compose, Dockerfiles, README (S6) — inline; images build, migrations apply, API and function smoke OK; queue end-to-end PENDING (needs user EULA acceptance)
 
 ## Log
 
