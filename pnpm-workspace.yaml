@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+onlyBuiltDependencies:
+  - azure-functions-core-tools
+  - esbuild
