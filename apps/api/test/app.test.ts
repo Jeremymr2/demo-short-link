@@ -68,6 +68,22 @@ describe('POST /links', () => {
   });
 });
 
+describe('redirect of a URL with non-ASCII characters', () => {
+  it.each([
+    ['https://example.com/中文', 'https://example.com/%E4%B8%AD%E6%96%87'],
+    ['https://example.com/?q=€5', 'https://example.com/?q=%E2%82%AC5'],
+    ['https://example.com/ñ', 'https://example.com/%C3%B1'],
+  ])('percent-encodes %s', async (url, location) => {
+    const server = app();
+    const created = await server.inject({ method: 'POST', url: '/links', payload: { url } });
+
+    const response = await server.inject({ method: 'GET', url: `/${created.json().code}` });
+
+    expect(response.statusCode).toBe(302);
+    expect(response.headers.location).toBe(location);
+  });
+});
+
 describe('GET /:code', () => {
   async function createLink(extra: Partial<typeof links.$inferInsert> = {}) {
     await database.db.insert(links).values({ code: 'abc1234', url: 'https://example.com', ...extra });

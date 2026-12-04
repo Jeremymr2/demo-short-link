@@ -52,7 +52,8 @@ export function buildApp({ db, publisher, baseUrl, now = () => new Date(), logge
       return reply.code(400).send({ error: z.prettifyError(parsed.error) });
     }
 
-    const { url } = parsed.data;
+    // Normalized so the URL is always a valid Location header.
+    const url = new URL(parsed.data.url).href;
     const expiresAt = parsed.data.expiresAt ? new Date(parsed.data.expiresAt) : null;
     if (expiresAt && expiresAt <= now()) {
       return reply.code(400).send({ error: 'expiresAt must be in the future' });
